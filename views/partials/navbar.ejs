@@ -1,0 +1,28 @@
+<body>
+  <!-- Header section -->
+  <header class="custom-navbar">
+    <div class="navbar-container">
+      <h1 class="navbar-title">Airbnb</h1>
+
+      <div class="navbar-links">
+        <% if (isLoggedIn) { %>
+          <a href="/yourBookings" class="navbar-link">Bookings</a>
+          <a href="/homeList" class="navbar-link">Home-List</a>
+          <% if (user.role === 'host') { %>
+          <a href="/host/addHome" class="navbar-link">Add Home</a>
+          <a href="/host/edit" class="navbar-link">Edit Home</a>
+          <% } %>
+        <% } %>
+
+        <a href="/" class="navbar-link navbar-home">Go to Home</a>
+
+        <% if (!isLoggedIn) { %>
+          <a href="/login" class="navbar-link navbar-login">Login</a>
+        <% } else { %>
+          <form action="/logout" method="post" class="navbar-logout-form">
+            <button type="submit" class="navbar-link navbar-logout">Logout</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </header>

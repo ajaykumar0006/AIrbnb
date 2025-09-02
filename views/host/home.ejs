@@ -1,0 +1,94 @@
+<%- include('../partials/header') %>
+  <%- include('../partials/navbar') %>
+
+    <!-- Main content -->
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+          <h2 class="text-xl font-semibold leading-6 text-gray-900">Registered Homes</h2>
+          <p class="mt-1 text-sm text-gray-500">All properties currently listed on our platform</p>
+        </div>
+
+        <% if (registeredHomes && registeredHomes.length> 0) { %>
+          <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% registeredHomes.forEach((home, index)=> { %>
+              <div
+                class="w-full max-w-[300px] h-auto bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300 ease-in-out">
+                <!-- Card Image Placeholder -->
+                <div class="h-48 bg-gray-200 flex items-center justify-center">
+                  <img src="<%= home.imageUrl %>" alt="">
+                </div>
+
+                <!-- Card Content -->
+                <div class="p-5">
+                  <h3 class="text-xl font-semibold text-gray-800 mb-2">
+                    <%= home.resortName %>
+                  </h3>
+
+                  <div class="flex items-center mb-4 text-gray-600">
+                    <svg class="flex-shrink-0 mr-2 h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                    <span class="text-sm">
+                      <%= home.ownerName ? home.ownerName : 'Owner Unknown' %>
+                    </span>
+                  </div>
+
+                  <!-- Additional Info -->
+                  <div class="mt-4 border-t pt-4">
+                    <div class="flex justify-between text-sm text-gray-500 mb-2">
+                      <span>Location: </span>
+                      <span class="text-gray-700">
+                        <%= home.location %>
+                      </span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-500">
+                      <span>resortPrice:</span>
+                      <span class="text-gray-700">Rs.<%= home.resortPrice %></span>
+                    </div>
+                  </div>
+                  <!-- Action Buttons -->
+                  <div class="mt-6 grid grid-cols-2 gap-3">
+                    <a href="/host/edit-home/<%= home._id %>?editing=true"
+                      class="text-center bg-yellow-400 hover:bg-yellow-500 text-white font-medium py-2 rounded-lg transition duration-200 shadow-sm hover:shadow-md">
+                      Edit
+                    </a>
+                    <form action="/host/delete-home/<%= home._id %>" method="POST">
+                      <button type="submit"
+                        class="w-full bg-red-500 hover:bg-red-600 text-white font-medium py-2 rounded-lg transition duration-200 shadow-sm hover:shadow-md">
+                        Delete
+                      </button>
+                    </form>
+
+                  </div>
+
+                </div>
+              </div>
+              <% }) %>
+          </div>
+          <% } else { %>
+            <div class="px-4 py-12 text-center">
+              <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              <h3 class="mt-2 text-lg font-medium text-gray-900">No homes registered</h3>
+              <p class="mt-1 text-sm text-gray-500">Get started by adding your first property.</p>
+              <div class="mt-6">
+                <a href="/host/addHome"
+                  class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-rose-500 hover:bg-rose-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-rose-500">
+                  <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                    fill="currentColor">
+                    <path fill-rule="evenodd"
+                      d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  Add Home
+                </a>
+              </div>
+            </div>
+            <% } %>
+      </div>
+    </main>

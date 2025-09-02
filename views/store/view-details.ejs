@@ -1,0 +1,83 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="bg-gray-100 min-h-screen py-10 px-4 sm:px-8">
+  <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-lg overflow-hidden">
+
+    <!-- Header Image -->
+    <div class="h-96 w-full">
+      <img src="<%= home.imageUrl %>" alt="<%= home.resortName %>" class="object-cover w-full h-full" />
+    </div>
+
+    <!-- Content -->
+    <div class="flex flex-col md:flex-row gap-10 p-8">
+
+      <!-- Left: Details -->
+      <div class="flex-1 space-y-6">
+        <h1 class="text-4xl font-bold text-gray-900"><%= home.resortName %></h1>
+        <p class="text-gray-500 text-lg">Hosted by <span class="font-semibold text-gray-700"><%= home.ownerName %></span></p>
+        <p class="text-gray-600">Located in <%= home.location %>. Enjoy a relaxing and luxurious stay with modern amenities and beautiful surroundings.</p>
+
+        <div class="pt-6 border-t space-y-4">
+          <h2 class="text-2xl font-semibold text-gray-800">What's included:</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-gray-600 text-sm">
+            <div class="flex items-center gap-2">✅ Free Wi-Fi</div>
+            <div class="flex items-center gap-2">✅ Air Conditioning</div>
+            <div class="flex items-center gap-2">✅ Room Service</div>
+            <div class="flex items-center gap-2">✅ Swimming Pool</div>
+            <div class="flex items-center gap-2">✅ Free Parking</div>
+            <div class="flex items-center gap-2">✅ 24x7 Help Desk</div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-2">About the stay:</h2>
+          <p class="text-gray-600 leading-relaxed">
+            Experience the comfort of <%= home.resortName %> – your perfect escape from city life. Whether you're with family, friends, or solo,
+            this resort offers peace, luxury, and adventure all at once. Located in <%= home.location %>, it has everything from beautiful views to world-class amenities.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Booking Card -->
+      <div class="w-full md:w-96 bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-md">
+        <div class="text-center mb-4">
+          <p class="text-3xl font-bold text-rose-600">Rs. <%= home.resortPrice %></p>
+          <p class="text-gray-500 text-sm">per night</p>
+        </div>
+
+        <!-- Booking Form -->
+        <form action="/yourBookings" method="POST" class="space-y-4">
+          <input type="hidden" name="homeId" value="<%= home._id %>" />
+
+          <div>
+            <label class="text-sm font-medium text-gray-600 block mb-1">Check-in</label>
+            <input type="date" name="checkIn" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600 block mb-1">Check-out</label>
+            <input type="date" name="checkOut" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500" />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600 block mb-1">Guests</label>
+            <select name="guests" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <option value="">Select guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full bg-rose-600 text-white font-semibold py-3 rounded-xl hover:bg-rose-700 transition-all">
+            Request to Book
+          </button>
+
+          <p class="text-xs text-center text-gray-400">You won’t be charged yet</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
